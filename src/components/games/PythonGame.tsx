@@ -2,15 +2,15 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 
 const PythonGame = () => {
-  const [snake, setSnake] = useState<Array<{ x: number; y: number }>>([{ x: 10, y: 10 }])
-  const [food, setFood] = useState({ x: 15, y: 15 })
+  const [snake, setSnake] = useState<Array<{ x: number; y: number }>>([{ x: 8, y: 8 }])
+  const [food, setFood] = useState({ x: 12, y: 12 })
   const [direction, setDirection] = useState<'up' | 'down' | 'left' | 'right'>('right')
   const [score, setScore] = useState(0)
   const [isPlaying, setIsPlaying] = useState(false)
   const [gameOver, setGameOver] = useState(false)
 
-  const gridSize = 20
-  const cellSize = 15
+  const gridSize = 16
+  const cellSize = 10
 
   useEffect(() => {
     if (!isPlaying || gameOver) return
@@ -71,7 +71,12 @@ const PythonGame = () => {
   useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
       if (!isPlaying) return
-      
+
+      const arrowKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
+      if (arrowKeys.includes(e.key)) {
+        e.preventDefault()
+      }
+
       switch (e.key) {
         case 'ArrowUp':
           if (direction !== 'down') setDirection('up')
@@ -93,8 +98,8 @@ const PythonGame = () => {
   }, [isPlaying, direction])
 
   const startGame = () => {
-    setSnake([{ x: 10, y: 10 }])
-    setFood({ x: 15, y: 15 })
+    setSnake([{ x: 8, y: 8 }])
+    setFood({ x: 12, y: 12 })
     setDirection('right')
     setScore(0)
     setGameOver(false)
@@ -102,10 +107,10 @@ const PythonGame = () => {
   }
 
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-4">
-      <div className="text-center mb-4">
-        <h4 className="text-lg font-bold mb-2">Python Snake</h4>
-        <p className="text-xs text-gray-400 mb-2">Usa las flechas para moverte</p>
+    <div className="w-full h-full flex flex-col items-center justify-center p-2">
+      <div className="text-center mb-2">
+        <h4 className="text-sm font-bold mb-1">Python Snake</h4>
+        <p className="text-[10px] text-gray-400 mb-1">Come las frutas rojas sin chocar con los bordes ni contigo mismo. Usa las flechas del teclado.</p>
         {!isPlaying ? (
           <button
             onClick={startGame}
@@ -120,7 +125,7 @@ const PythonGame = () => {
         )}
       </div>
 
-      <div className="relative bg-slate-800 border-2 border-yellow-500/30 rounded-lg p-2">
+      <div className="relative bg-slate-800 border border-yellow-500/30 rounded-lg p-1">
         <div
           className="relative"
           style={{ width: gridSize * cellSize, height: gridSize * cellSize }}
@@ -158,7 +163,7 @@ const PythonGame = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="mt-4 text-red-400 font-bold"
+          className="mt-2 text-xs text-red-400 font-bold"
         >
           ¡Game Over!
         </motion.div>

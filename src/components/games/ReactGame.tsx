@@ -51,10 +51,10 @@ const ReactGame = () => {
   }
 
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-4">
-      <div className="text-center mb-4">
+    <div className="w-full h-full flex flex-col items-center justify-center p-2">
+      <div className="text-center mb-2">
         <motion.h4
-          className="text-lg font-bold mb-2"
+          className="text-sm font-bold mb-1"
           animate={correctClick ? {
             scale: [1, 1.2, 1],
             color: ['#fff', '#10b981', '#fff'],
@@ -63,27 +63,27 @@ const ReactGame = () => {
         >
           Component Matching
         </motion.h4>
-        <p className="text-xs text-gray-400 mb-2">Haz clic en el componente correcto</p>
+        <p className="text-[10px] text-gray-400 mb-1">Encuentra y haz clic en el componente React que se muestra arriba antes de que termine el tiempo.</p>
         {!isPlaying ? (
           <motion.button
             onClick={startGame}
-            className="px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg text-sm font-semibold transition-colors"
+            className="px-3 py-1.5 bg-blue-500 hover:bg-blue-600 rounded-lg text-xs font-semibold transition-colors"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
             Iniciar Juego
           </motion.button>
         ) : (
-          <div className="space-y-2">
+          <div className="space-y-1">
             <motion.div
               key={target}
               initial={{ scale: 0, rotate: -180 }}
               animate={{ scale: 1, rotate: 0 }}
-              className="text-2xl font-bold text-blue-400"
+              className="text-lg font-bold text-blue-400"
             >
               {target}
             </motion.div>
-            <div className="text-sm text-gray-300">
+            <div className="text-xs text-gray-300">
               Puntos: <motion.span className="text-yellow-400" animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 0.3 }}>{score}</motion.span> | 
               Tiempo: <motion.span 
                 className={timeLeft <= 10 ? 'text-red-400' : 'text-gray-300'}
@@ -131,7 +131,7 @@ const ReactGame = () => {
                 } : { delay: index * 0.05 }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className={`p-3 rounded-lg text-sm font-semibold transition-all relative overflow-hidden ${
+                className={`p-2 rounded-lg text-[11px] font-semibold transition-all relative overflow-hidden ${
                   isTarget
                     ? 'bg-blue-500 hover:bg-blue-600 text-white shadow-lg shadow-blue-500/50'
                     : isWrong
@@ -155,11 +155,11 @@ const ReactGame = () => {
 
       {components.length > 0 && (
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-4 text-xs text-gray-400"
+          className="mt-2 text-[10px] text-gray-400"
         >
-          Componentes creados: <span className="text-green-400 font-bold">{components.length}</span>
+          Componentes: <span className="text-green-400 font-bold">{components.length}</span>
         </motion.div>
       )}
     </div>

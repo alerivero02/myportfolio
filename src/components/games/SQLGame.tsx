@@ -54,37 +54,37 @@ const SQLGame = () => {
   }
 
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-4">
-      <div className="text-center mb-4">
-        <h4 className="text-lg font-bold mb-2">Query Builder</h4>
-        <p className="text-xs text-gray-400 mb-2">Construye la consulta SQL correcta</p>
-        <div className="text-sm text-gray-300 mb-2">
+    <div className="w-full h-full flex flex-col items-center justify-center p-2">
+      <div className="text-center mb-2">
+        <h4 className="text-sm font-bold mb-1">Query Builder</h4>
+        <p className="text-[10px] text-gray-400 mb-1">Selecciona la tabla y columnas correctas para construir la consulta SQL del nivel.</p>
+        <div className="text-xs text-gray-300 mb-1">
           Nivel: <span className="text-blue-400">{level}</span> | Puntos: <span className="text-yellow-400">{score}</span>
         </div>
       </div>
 
-      <div className="w-full max-w-xs space-y-4">
+      <div className="w-full max-w-xs space-y-2">
         {/* Query Preview */}
-        <div className="bg-slate-800 p-3 rounded-lg border border-blue-500/30">
-          <div className="text-xs text-gray-400 mb-2">SELECT</div>
-          <div className="text-xs text-white font-mono">
+        <div className="bg-slate-800 p-2 rounded-lg border border-blue-500/30">
+          <div className="text-[10px] text-gray-400">SELECT</div>
+          <div className="text-[10px] text-white font-mono">
             {selectedColumns.length > 0 ? selectedColumns.join(', ') : '*'}
           </div>
-          <div className="text-xs text-gray-400 mt-2">FROM</div>
-          <div className="text-xs text-white font-mono">{selectedTable || '?'}</div>
+          <div className="text-[10px] text-gray-400 mt-1">FROM</div>
+          <div className="text-[10px] text-white font-mono">{selectedTable || '?'}</div>
         </div>
 
         {/* Table Selection */}
         <div>
-          <div className="text-xs text-gray-400 mb-2">Selecciona tabla:</div>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="text-[10px] text-gray-400 mb-1">Selecciona tabla:</div>
+          <div className="grid grid-cols-2 gap-1.5">
             {tables.map((table) => (
               <motion.button
                 key={table}
                 onClick={() => handleTableSelect(table)}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className={`p-2 rounded text-xs font-semibold transition-colors ${
+                className={`p-1.5 rounded text-[10px] font-semibold transition-colors ${
                   selectedTable === table
                     ? 'bg-blue-500 text-white'
                     : 'bg-slate-700 text-gray-300 hover:bg-slate-600'
@@ -99,15 +99,15 @@ const SQLGame = () => {
         {/* Column Selection */}
         {selectedTable && (
           <div>
-            <div className="text-xs text-gray-400 mb-2">Selecciona columnas:</div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="text-[10px] text-gray-400 mb-1">Selecciona columnas:</div>
+            <div className="grid grid-cols-2 gap-1.5">
               {columns[selectedTable as keyof typeof columns].map((column) => (
                 <motion.button
                   key={column}
                   onClick={() => handleColumnToggle(column)}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className={`p-2 rounded text-xs font-semibold transition-colors ${
+                  className={`p-1.5 rounded text-[10px] font-semibold transition-colors ${
                     selectedColumns.includes(column)
                       ? 'bg-green-500 text-white'
                       : 'bg-slate-700 text-gray-300 hover:bg-slate-600'
@@ -126,7 +126,7 @@ const SQLGame = () => {
             onClick={checkQuery}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="w-full px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg text-sm font-semibold transition-colors"
+            className="w-full px-3 py-1.5 bg-blue-500 hover:bg-blue-600 rounded-lg text-xs font-semibold transition-colors"
           >
             Ejecutar Query
           </motion.button>

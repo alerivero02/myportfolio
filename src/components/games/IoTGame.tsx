@@ -3,11 +3,11 @@ import { motion } from 'framer-motion'
 
 const IoTGame = () => {
   const [devices, setDevices] = useState([
-    { id: 1, name: 'Sensor Temp', connected: false, x: 50, y: 50 },
-    { id: 2, name: 'Smart Light', connected: false, x: 150, y: 80 },
-    { id: 3, name: 'Camera', connected: false, x: 100, y: 150 },
+    { id: 1, name: 'Sensor Temp', connected: false, x: 40, y: 35 },
+    { id: 2, name: 'Smart Light', connected: false, x: 130, y: 55 },
+    { id: 3, name: 'Camera', connected: false, x: 80, y: 115 },
   ])
-  const [hub, setHub] = useState({ x: 200, y: 200, connected: 0 })
+  const [hub, setHub] = useState({ x: 140, y: 120, connected: 0 })
   const [score, setScore] = useState(0)
   const [isPlaying, setIsPlaying] = useState(false)
   const [timeLeft, setTimeLeft] = useState(30)
@@ -51,19 +51,19 @@ const IoTGame = () => {
   }
 
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-4">
-      <div className="text-center mb-4">
-        <h4 className="text-lg font-bold mb-2">IoT Device Connection</h4>
-        <p className="text-xs text-gray-400 mb-2">Conecta los dispositivos al hub</p>
+    <div className="w-full h-full flex flex-col items-center justify-center p-2">
+      <div className="text-center mb-2">
+        <h4 className="text-sm font-bold mb-1">IoT Device Connection</h4>
+        <p className="text-[10px] text-gray-400 mb-1">Haz clic en los dispositivos cercanos al hub para conectarlos antes de que se acabe el tiempo.</p>
         {!isPlaying ? (
           <button
             onClick={startGame}
-            className="px-4 py-2 bg-teal-500 hover:bg-teal-600 rounded-lg text-sm font-semibold transition-colors"
+            className="px-3 py-1.5 bg-teal-500 hover:bg-teal-600 rounded-lg text-xs font-semibold transition-colors"
           >
             Iniciar Conexión
           </button>
         ) : (
-          <div className="text-sm text-gray-300">
+          <div className="text-xs text-gray-300">
             Conectados: <span className="text-green-400">{hub.connected}/{devices.length}</span> | 
             Puntos: <span className="text-yellow-400">{score}</span> | 
             Tiempo: <span className="text-red-400">{timeLeft}s</span>
@@ -72,11 +72,11 @@ const IoTGame = () => {
       </div>
 
       {isPlaying && (
-        <div className="relative w-full h-64 bg-slate-800/50 rounded-lg border border-teal-500/30 overflow-hidden">
+        <div className="relative w-full h-40 bg-slate-800/50 rounded-lg border border-teal-500/30 overflow-hidden">
           {/* Hub */}
           <motion.div
-            className="absolute w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center text-white font-bold text-xs shadow-lg shadow-teal-500/50"
-            style={{ left: hub.x - 32, top: hub.y - 32 }}
+            className="absolute w-12 h-12 bg-teal-500 rounded-full flex items-center justify-center text-white font-bold text-[10px] shadow-lg shadow-teal-500/50"
+            style={{ left: hub.x - 24, top: hub.y - 24 }}
             animate={{ scale: [1, 1.1, 1] }}
             transition={{ repeat: Infinity, duration: 2 }}
           >
@@ -88,14 +88,14 @@ const IoTGame = () => {
             <motion.button
               key={device.id}
               onClick={() => connectDevice(device.id)}
-              className={`absolute w-12 h-12 rounded-lg flex items-center justify-center text-xs font-semibold transition-all ${
+              className={`absolute w-10 h-10 rounded-lg flex items-center justify-center text-[10px] font-semibold transition-all ${
                 device.connected
                   ? 'bg-green-500 text-white'
                   : isConnected(device)
                   ? 'bg-yellow-500 text-white cursor-pointer'
                   : 'bg-slate-600 text-gray-300'
               }`}
-              style={{ left: device.x - 24, top: device.y - 24 }}
+              style={{ left: device.x - 20, top: device.y - 20 }}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               disabled={device.connected || !isConnected(device)}
