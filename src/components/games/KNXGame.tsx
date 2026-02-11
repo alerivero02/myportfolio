@@ -5,7 +5,7 @@ const KNXGame = () => {
   const [lights, setLights] = useState([
     { id: 1, room: 'Sala', on: false },
     { id: 2, room: 'Cocina', on: false },
-    { id: 3, room: 'Dormitorio', on: false },
+    { id: 3, room: 'Dorm.', on: false },
     { id: 4, room: 'Baño', on: false },
   ])
   const [target, setTarget] = useState<number[]>([])
@@ -32,7 +32,6 @@ const KNXGame = () => {
     setLights((currentLights) => {
       const current = currentLights.filter((l) => l.on).map((l) => l.id).sort()
       const targetSorted = [...target].sort()
-
       if (JSON.stringify(current) === JSON.stringify(targetSorted)) {
         setScore((prev) => prev + 30)
         setLevel((prev) => prev + 1)
@@ -45,30 +44,22 @@ const KNXGame = () => {
   }
 
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-2">
-      <div className="text-center mb-2">
-        <h4 className="text-sm font-bold mb-1">KNX Light Control</h4>
-        <p className="text-[10px] text-gray-400 mb-1">Reproduce el patrón de luces encendiendo las habitaciones correctas.</p>
-        <div className="text-xs text-gray-300 mb-1">
-          Nivel: <span className="text-purple-400">{level}</span> | Puntos: <span className="text-yellow-400">{score}</span>
+    <div className="w-full h-full flex flex-col items-center overflow-hidden">
+      <div className="text-center mb-1 flex-shrink-0">
+        <div className="text-[10px] text-gray-300 mb-0.5">
+          Nv.<span className="text-purple-400">{level}</span> | <span className="text-yellow-400">{score}</span>pts
         </div>
-        <button
-          onClick={generateTarget}
-          className="px-2 py-0.5 bg-purple-500/20 hover:bg-purple-500/30 rounded text-[10px] border border-purple-500/30 transition-colors"
-        >
-          Nuevo Patrón
-        </button>
       </div>
 
-      <div className="w-full max-w-xs space-y-2">
+      <div className="w-full space-y-1.5 flex-1 min-h-0">
         {/* Target Pattern */}
-        <div className="bg-slate-800 p-2 rounded-lg border border-purple-500/30">
-          <div className="text-[10px] text-gray-400 mb-1">Patrón objetivo:</div>
+        <div className="bg-slate-800 p-1.5 rounded border border-purple-500/30">
+          <div className="text-[9px] text-gray-400 mb-0.5">Patrón:</div>
           <div className="flex gap-1.5 justify-center">
             {lights.map((light) => (
               <div
                 key={light.id}
-                className={`w-6 h-6 rounded-full border-2 ${
+                className={`w-5 h-5 rounded-full border-2 ${
                   target.includes(light.id)
                     ? 'bg-yellow-400 border-yellow-400'
                     : 'bg-slate-700 border-slate-600'
@@ -79,25 +70,24 @@ const KNXGame = () => {
         </div>
 
         {/* Light Controls */}
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-1">
           {lights.map((light) => (
             <motion.button
               key={light.id}
               onClick={() => toggleLight(light.id)}
-              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className={`p-2 rounded-lg border-2 transition-all ${
+              className={`p-1.5 rounded border-2 transition-all ${
                 light.on
                   ? 'bg-yellow-500/20 border-yellow-500'
                   : 'bg-slate-700 border-slate-600'
               }`}
             >
               <div
-                className={`w-7 h-7 rounded-full mx-auto mb-1 ${
-                  light.on ? 'bg-yellow-400 shadow-lg shadow-yellow-400/50' : 'bg-slate-600'
+                className={`w-5 h-5 rounded-full mx-auto mb-0.5 ${
+                  light.on ? 'bg-yellow-400 shadow-md shadow-yellow-400/50' : 'bg-slate-600'
                 }`}
               />
-              <div className="text-[10px] text-gray-300">{light.room}</div>
+              <div className="text-[8px] text-gray-300">{light.room}</div>
             </motion.button>
           ))}
         </div>
@@ -105,9 +95,8 @@ const KNXGame = () => {
         {/* Check Button */}
         <motion.button
           onClick={checkSolution}
-          whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="w-full px-3 py-1.5 bg-purple-500 hover:bg-purple-600 rounded-lg text-xs font-semibold transition-colors"
+          className="w-full px-2 py-1 bg-purple-500 hover:bg-purple-600 rounded text-[10px] font-semibold transition-colors"
         >
           Verificar
         </motion.button>

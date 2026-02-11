@@ -30,11 +30,8 @@ const SQLGame = () => {
 
   const handleColumnToggle = (column: string) => {
     if (!selectedTable) return
-    
     setSelectedColumns((prev) =>
-      prev.includes(column)
-        ? prev.filter((c) => c !== column)
-        : [...prev, column]
+      prev.includes(column) ? prev.filter((c) => c !== column) : [...prev, column]
     )
   }
 
@@ -54,37 +51,31 @@ const SQLGame = () => {
   }
 
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-2">
-      <div className="text-center mb-2">
-        <h4 className="text-sm font-bold mb-1">Query Builder</h4>
-        <p className="text-[10px] text-gray-400 mb-1">Selecciona la tabla y columnas correctas para construir la consulta SQL del nivel.</p>
-        <div className="text-xs text-gray-300 mb-1">
-          Nivel: <span className="text-blue-400">{level}</span> | Puntos: <span className="text-yellow-400">{score}</span>
+    <div className="w-full h-full flex flex-col items-center overflow-hidden overflow-y-auto">
+      <div className="text-center mb-1 flex-shrink-0">
+        <div className="text-[10px] text-gray-300">
+          Nv.<span className="text-blue-400">{level}</span> | <span className="text-yellow-400">{score}</span>pts
         </div>
       </div>
 
-      <div className="w-full max-w-xs space-y-2">
+      <div className="w-full space-y-1.5 flex-1 min-h-0">
         {/* Query Preview */}
-        <div className="bg-slate-800 p-2 rounded-lg border border-blue-500/30">
-          <div className="text-[10px] text-gray-400">SELECT</div>
-          <div className="text-[10px] text-white font-mono">
-            {selectedColumns.length > 0 ? selectedColumns.join(', ') : '*'}
+        <div className="bg-slate-800 p-1.5 rounded border border-blue-500/30">
+          <div className="text-[9px] text-gray-400 font-mono">
+            SELECT {selectedColumns.length > 0 ? selectedColumns.join(', ') : '*'} FROM {selectedTable || '?'}
           </div>
-          <div className="text-[10px] text-gray-400 mt-1">FROM</div>
-          <div className="text-[10px] text-white font-mono">{selectedTable || '?'}</div>
         </div>
 
         {/* Table Selection */}
         <div>
-          <div className="text-[10px] text-gray-400 mb-1">Selecciona tabla:</div>
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="text-[9px] text-gray-400 mb-0.5">Tabla:</div>
+          <div className="grid grid-cols-2 gap-1">
             {tables.map((table) => (
               <motion.button
                 key={table}
                 onClick={() => handleTableSelect(table)}
-                whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className={`p-1.5 rounded text-[10px] font-semibold transition-colors ${
+                className={`p-1 rounded text-[9px] font-semibold transition-colors ${
                   selectedTable === table
                     ? 'bg-blue-500 text-white'
                     : 'bg-slate-700 text-gray-300 hover:bg-slate-600'
@@ -99,15 +90,14 @@ const SQLGame = () => {
         {/* Column Selection */}
         {selectedTable && (
           <div>
-            <div className="text-[10px] text-gray-400 mb-1">Selecciona columnas:</div>
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="text-[9px] text-gray-400 mb-0.5">Columnas:</div>
+            <div className="grid grid-cols-2 gap-1">
               {columns[selectedTable as keyof typeof columns].map((column) => (
                 <motion.button
                   key={column}
                   onClick={() => handleColumnToggle(column)}
-                  whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className={`p-1.5 rounded text-[10px] font-semibold transition-colors ${
+                  className={`p-1 rounded text-[9px] font-semibold transition-colors ${
                     selectedColumns.includes(column)
                       ? 'bg-green-500 text-white'
                       : 'bg-slate-700 text-gray-300 hover:bg-slate-600'
@@ -120,15 +110,14 @@ const SQLGame = () => {
           </div>
         )}
 
-        {/* Submit Button */}
+        {/* Submit */}
         {selectedTable && selectedColumns.length > 0 && (
           <motion.button
             onClick={checkQuery}
-            whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="w-full px-3 py-1.5 bg-blue-500 hover:bg-blue-600 rounded-lg text-xs font-semibold transition-colors"
+            className="w-full px-2 py-1 bg-blue-500 hover:bg-blue-600 rounded text-[10px] font-semibold transition-colors"
           >
-            Ejecutar Query
+            Ejecutar
           </motion.button>
         )}
       </div>

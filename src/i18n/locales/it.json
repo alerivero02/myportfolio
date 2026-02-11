@@ -1,0 +1,100 @@
+{
+  "nav": {
+    "tech": "Tecnologie",
+    "projects": "Progetti",
+    "contact": "Contatto"
+  },
+  "hero": {
+    "badge": "Full Stack Developer",
+    "name_1": "Alexander",
+    "name_2": "Rivero Molina",
+    "description": "System Integrator specializzato nello sviluppo web e domotica. Costruisco esperienze digitali con codice pulito e design funzionale.",
+    "cta_tech": "Vedi Tecnologie",
+    "cta_contact": "Contattami",
+    "stack_label": "Stack",
+    "specialty": "Specialità",
+    "specialty_value": "Frontend · React",
+    "available": "Disponibile"
+  },
+  "tech": {
+    "title": "Tecnologie",
+    "subtitle": "Esplora ogni tecnologia e gioca con i mini-giochi interattivi",
+    "swipe_hint": "← Scorri per navigare →",
+    "prev": "Precedente",
+    "next": "Successivo",
+    "play": "Gioca →",
+    "play_long": "Gioca Mini-gioco →",
+    "back": "← Indietro"
+  },
+  "projects": {
+    "title": "Progetti",
+    "subtitle": "Soluzioni reali a problemi reali",
+    "detail": "Vedi Dettagli",
+    "code": "Codice",
+    "demo": "Demo",
+    "more": "+{{count}} altri...",
+    "problem": "Il Problema",
+    "solution": "La Soluzione",
+    "features": "Caratteristiche",
+    "stack": "Stack Tecnologico",
+    "view_code": "Vedi Codice",
+    "live_demo": "Demo Live"
+  },
+  "contact": {
+    "title": "Contatto",
+    "subtitle": "Hai un progetto in mente? Parliamone.",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "github_value": "Vedi profilo",
+    "footer": "© 2026 Alexander Rivero Molina. Sviluppato con React e tanto caffè."
+  },
+  "data": {
+    "technologies": {
+      "react": "Libreria JavaScript per costruire interfacce utente con componenti riutilizzabili",
+      "nodejs": "Ambiente di esecuzione JavaScript lato server per applicazioni scalabili",
+      "python": "Linguaggio di programmazione versatile per lo sviluppo backend e l'analisi dei dati",
+      "sql": "Linguaggio di interrogazione strutturato per la gestione e manipolazione dei database",
+      "knx": "Standard internazionale per sistemi di automazione degli edifici e domotica",
+      "iot": "Internet delle Cose: integrazione di dispositivi intelligenti e sistemi di monitoraggio"
+    },
+    "projects": {
+      "regismac": {
+        "title": "RegisMAC",
+        "subtitle": "Sistema di Gestione della Produzione",
+        "description": "Sistema IoT completo che automatizza i test post-produzione e gestisce lo stock in tempo reale, eliminando i processi manuali e ottimizzando la linea di produzione.",
+        "long_description": "RegisMAC è nato da una necessità reale dell'azienda: i test post-produzione venivano eseguiti con un cronometro manuale, richiedendo un tecnico dedicato a monitorare la macchina e i tempi di raffreddamento. Questo sistema automatizza l'intero processo con ESP32, oltre a incorporare il controllo dello stock con avvisi di basso inventario e gestione degli ordini per non fermare mai la produzione.",
+        "problem": "I test post-produzione richiedevano un tecnico dedicato con cronometro manuale, perdendo tempo e risorse. Il controllo dello stock era manuale, causando fermi produzione per mancanza di materiali.",
+        "solution": "Un sistema IoT con ESP32/Arduino che automatizza i test e i tempi di raffreddamento. Inoltre, un pannello web completo per la gestione dello stock con avvisi automatici di basso inventario e controllo degli ordini in tempo reale.",
+        "features": {
+          "f1_title": "Test Automatizzati",
+          "f1_desc": "ESP32 controlla e monitora i test post-produzione automaticamente",
+          "f2_title": "Controllo Stock",
+          "f2_desc": "Avvisi di basso inventario per non fermare mai la produzione",
+          "f3_title": "Gestione Ordini",
+          "f3_desc": "Monitoraggio in tempo reale degli ordini di produzione",
+          "f4_title": "Google OAuth",
+          "f4_desc": "Autenticazione sicura per il team di produzione"
+        }
+      },
+      "latinfly": {
+        "title": "LatinFly",
+        "subtitle": "Piattaforma di Prenotazione Voli",
+        "description": "Piattaforma web completa per ricerca, prenotazione e gestione voli con sistema di autenticazione e pannello di amministrazione.",
+        "long_description": "LatinFly è una piattaforma di gestione voli che permette agli utenti di cercare voli disponibili, effettuare prenotazioni, gestire passeggeri e amministrare biglietti. Include un sistema completo di autenticazione e diversi ruoli utente.",
+        "problem": "Era necessaria una piattaforma integrale per gestire l'intero flusso di una compagnia aerea: dalla ricerca dei voli all'emissione dei biglietti, con controllo dei passeggeri e amministrazione centralizzata.",
+        "solution": "Un'applicazione web fullstack con React nel frontend e una robusta API REST, che copre ricerca voli, sistema di prenotazioni, gestione passeggeri, emissione biglietti e pannello di amministrazione.",
+        "features": {
+          "f1_title": "Ricerca Voli",
+          "f1_desc": "Motore di ricerca con filtri per destinazione, data e disponibilità",
+          "f2_title": "Sistema di Prenotazione",
+          "f2_desc": "Flusso completo di prenotazione ed emissione biglietti",
+          "f3_title": "Gestione Passeggeri",
+          "f3_desc": "Registrazione e gestione dei dati dei passeggeri",
+          "f4_title": "Pannello Admin",
+          "f4_desc": "Gestione centralizzata di voli, rotte e utenti"
+        }
+      }
+    }
+  }
+}

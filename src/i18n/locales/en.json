@@ -1,0 +1,100 @@
+{
+  "nav": {
+    "tech": "Technologies",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "badge": "Full Stack Developer",
+    "name_1": "Alexander",
+    "name_2": "Rivero Molina",
+    "description": "System Integrator specialized in web development and home automation. I build digital experiences with clean code and functional design.",
+    "cta_tech": "View Technologies",
+    "cta_contact": "Contact",
+    "stack_label": "Stack",
+    "specialty": "Specialty",
+    "specialty_value": "Frontend · React",
+    "available": "Available"
+  },
+  "tech": {
+    "title": "Technologies",
+    "subtitle": "Explore each technology and play the interactive mini-games",
+    "swipe_hint": "← Swipe to navigate →",
+    "prev": "Previous",
+    "next": "Next",
+    "play": "Play →",
+    "play_long": "Play Mini-game →",
+    "back": "← Back"
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Real solutions to real problems",
+    "detail": "View Details",
+    "code": "Code",
+    "demo": "Demo",
+    "more": "+{{count}} more...",
+    "problem": "The Problem",
+    "solution": "The Solution",
+    "features": "Features",
+    "stack": "Tech Stack",
+    "view_code": "View Code",
+    "live_demo": "Live Demo"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Have a project in mind? Let's talk.",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "github_value": "View profile",
+    "footer": "© 2026 Alexander Rivero Molina. Built with React and lots of coffee."
+  },
+  "data": {
+    "technologies": {
+      "react": "JavaScript library for building user interfaces with reusable components",
+      "nodejs": "Server-side JavaScript runtime for building scalable applications",
+      "python": "Versatile programming language for backend development and data analysis",
+      "sql": "Structured query language for database management and manipulation",
+      "knx": "International standard for building automation and smart home systems",
+      "iot": "Internet of Things: integration of smart devices and monitoring systems"
+    },
+    "projects": {
+      "regismac": {
+        "title": "RegisMAC",
+        "subtitle": "Production Management System",
+        "description": "Complete IoT system that automates post-production testing and manages stock in real-time, eliminating manual processes and optimizing the production line.",
+        "long_description": "RegisMAC was born from a real need in the company: post-production tests were done with a manual stopwatch, requiring a dedicated technician monitoring the machine and cooling times. This system automates the entire process with ESP32, plus inventory control with low-stock alerts and order management to never halt production.",
+        "problem": "Post-production testing required a dedicated technician with a manual stopwatch, wasting time and resources. Stock control was done manually, causing production stops due to lack of materials.",
+        "solution": "An IoT system with ESP32/Arduino that automates tests and cooling times. Plus a complete web dashboard for stock management with automatic low-inventory alerts and real-time order control.",
+        "features": {
+          "f1_title": "Automated Testing",
+          "f1_desc": "ESP32 controls and monitors post-production tests automatically",
+          "f2_title": "Stock Control",
+          "f2_desc": "Low inventory alerts to never halt production",
+          "f3_title": "Order Management",
+          "f3_desc": "Real-time tracking of production orders",
+          "f4_title": "Google OAuth",
+          "f4_desc": "Secure authentication for the production team"
+        }
+      },
+      "latinfly": {
+        "title": "LatinFly",
+        "subtitle": "Flight Booking Platform",
+        "description": "Complete web platform for searching, booking and managing flights with authentication system and admin panel.",
+        "long_description": "LatinFly is a flight management platform that allows users to search for available flights, make reservations, manage passengers and handle tickets. It includes a complete authentication system and different user roles.",
+        "problem": "An integral platform was needed to manage the entire airline flow: from flight search to ticket issuance, with passenger control and centralized administration.",
+        "solution": "A fullstack web application with React on the frontend and a robust REST API, covering flight search, booking system, passenger management, ticket issuance and admin panel.",
+        "features": {
+          "f1_title": "Flight Search",
+          "f1_desc": "Search engine with filters by destination, date and availability",
+          "f2_title": "Booking System",
+          "f2_desc": "Complete booking and ticket issuance flow",
+          "f3_title": "Passenger Management",
+          "f3_desc": "Registration and management of passenger data",
+          "f4_title": "Admin Panel",
+          "f4_desc": "Centralized management of flights, routes and users"
+        }
+      }
+    }
+  }
+}

@@ -1,18 +1,37 @@
 import { useState, useEffect, useCallback } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, PanInfo } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 import TechCard from './TechCard'
 import { technologies } from '../data/technologies'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from './ui/button'
 
+type Breakpoint = 'mobile' | 'tablet' | 'desktop' | 'large'
+
+const getBreakpoint = (width: number): Breakpoint => {
+  if (width < 640) return 'mobile'
+  if (width < 1024) return 'tablet'
+  if (width < 1536) return 'desktop'
+  return 'large'
+}
+
+const carouselConfig: Record<Breakpoint, {
+  cardW: number; cardH: number; baseX: number; containerH: number; visibleRange: number; pauseScale: number
+}> = {
+  mobile:  { cardW: 170, cardH: 230, baseX: 90,  containerH: 300, visibleRange: 1, pauseScale: 1.15 },
+  tablet:  { cardW: 210, cardH: 280, baseX: 115, containerH: 360, visibleRange: 2, pauseScale: 1.25 },
+  desktop: { cardW: 240, cardH: 320, baseX: 135, containerH: 400, visibleRange: 2, pauseScale: 1.35 },
+  large:   { cardW: 300, cardH: 400, baseX: 165, containerH: 480, visibleRange: 2, pauseScale: 1.35 },
+}
+
 const TechCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [isLarge, setIsLarge] = useState(false)
+  const [breakpoint, setBreakpoint] = useState<Breakpoint>('desktop')
   const [isPaused, setIsPaused] = useState(false)
+  const { t } = useTranslation()
 
-  // Detect large screens (27"+)
   const checkSize = useCallback(() => {
-    setIsLarge(window.innerWidth >= 1536)
+    setBreakpoint(getBreakpoint(window.innerWidth))
   }, [])
 
   useEffect(() => {
@@ -21,7 +40,6 @@ const TechCarousel = () => {
     return () => window.removeEventListener('resize', checkSize)
   }, [checkSize])
 
-  // Auto-slide (pauses when a card is flipped)
   useEffect(() => {
     if (isPaused) return
     const id = setInterval(() => {
@@ -38,43 +56,47 @@ const TechCarousel = () => {
   const handleNext = () => goTo(currentIndex + 1)
   const handlePrev = () => goTo(currentIndex - 1)
 
-  const total = technologies.length
+  const handlePanEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (isPaused) return
+    if (Math.abs(info.offset.x) > 50) {
+      if (info.offset.x > 0) handlePrev()
+      else handleNext()
+    }
+  }
 
-  // Responsive card dimensions
-  const cardW = isLarge ? 300 : 210
-  const cardH = isLarge ? 400 : 280
-  const baseX = isLarge ? 165 : 115
+  const total = technologies.length
+  const config = carouselConfig[breakpoint]
+  const { cardW, cardH, baseX, containerH, visibleRange, pauseScale } = config
+  const isMobile = breakpoint === 'mobile'
 
   return (
-    <section id="tech" className="min-h-screen py-24 px-4 relative">
+    <section id="tech" className="min-h-screen py-16 sm:py-20 lg:py-28 2xl:py-36 px-4 relative">
       <div className="max-w-6xl mx-auto flex flex-col items-center">
-        {/* Title */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-14 lg:mb-16 2xl:mb-20"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Tecnologías
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4">
+            {t('tech.title')}
           </h2>
-          <p className="text-zinc-500 text-lg">
-            Explora cada tecnología y juega con los minijuegos interactivos
+          <p className="text-muted text-base sm:text-lg max-w-md mx-auto">
+            {t('tech.subtitle')}
           </p>
         </motion.div>
 
-        {/* Carousel */}
-        <div
-          className="relative w-full max-w-5xl flex items-center justify-center"
-          style={{ perspective: '900px', height: isLarge ? 480 : 360 }}
+        <motion.div
+          className="relative w-full max-w-5xl flex items-center justify-center touch-pan-y"
+          style={{ perspective: '900px', height: containerH }}
+          onPanEnd={handlePanEnd}
         >
-          {/* Dark overlay when a card is focused */}
           <AnimatePresence>
             {isPaused && (
               <motion.div
                 className="absolute inset-0 rounded-2xl z-[5]"
-                style={{ background: 'radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.6) 100%)' }}
+                style={{ background: 'radial-gradient(ellipse at center, transparent 30%, var(--color-overlay) 100%)' }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -88,16 +110,14 @@ const TechCarousel = () => {
               let distance = index - currentIndex
               if (distance > total / 2) distance -= total
               if (distance < -total / 2) distance += total
-
-              if (Math.abs(distance) > 2) return null
+              if (Math.abs(distance) > visibleRange) return null
 
               const isCenter = distance === 0
               const x = distance * baseX
               const absD = Math.abs(distance)
 
-              // When paused (card flipped): enlarge active card, blur others heavily
               const scale = isPaused
-                ? (isCenter ? 1.35 : absD === 1 ? 0.75 : 0.6)
+                ? (isCenter ? pauseScale : absD === 1 ? 0.75 : 0.6)
                 : (isCenter ? 1 : absD === 1 ? 0.82 : 0.68)
 
               const opacity = isPaused
@@ -114,49 +134,54 @@ const TechCarousel = () => {
                 <motion.div
                   key={tech.name}
                   className="absolute"
-                  style={{ zIndex, width: cardW, height: cardH }}
                   initial={false}
-                  animate={{
-                    x,
-                    scale,
-                    opacity,
-                    filter: `blur(${blur}px)`,
-                  }}
+                  animate={{ x, scale, opacity }}
                   transition={{ type: 'spring', stiffness: 200, damping: 24 }}
+                  style={{ zIndex, width: cardW, height: cardH, filter: `blur(${blur}px)` }}
                   onClick={() => goTo(index)}
                 >
                   <div className="w-full h-full">
-                    <TechCard tech={tech} isActive={isCenter} onClick={() => goTo(index)} onFlip={(flipped) => setIsPaused(flipped)} />
+                    <TechCard
+                      tech={tech}
+                      isActive={isCenter}
+                      onClick={() => goTo(index)}
+                      onFlip={(flipped) => setIsPaused(flipped)}
+                      compact={isMobile}
+                    />
                   </div>
                 </motion.div>
               )
             })}
           </div>
-        </div>
+        </motion.div>
 
-        {/* Dots */}
-        <div className="flex justify-center gap-2 mt-10">
+        {isMobile && !isPaused && (
+          <p className="text-muted-foreground text-xs mt-4 animate-pulse">
+            {t('tech.swipe_hint')}
+          </p>
+        )}
+
+        <div className="flex justify-center gap-2 mt-6 sm:mt-10">
           {technologies.map((_, index) => (
             <button
               key={index}
               onClick={() => goTo(index)}
               className={`rounded-full transition-all duration-300 ${
                 index === currentIndex
-                  ? 'w-6 h-2 bg-white'
-                  : 'w-2 h-2 bg-zinc-700 hover:bg-zinc-500'
+                  ? 'w-6 h-2 bg-foreground'
+                  : 'w-2 h-2 bg-muted-foreground/40 hover:bg-muted-foreground'
               }`}
             />
           ))}
         </div>
 
-        {/* Navigation */}
-        <div className="flex justify-center gap-3 mt-6">
+        <div className="hidden sm:flex justify-center gap-3 mt-6">
           <Button variant="ghost" size="sm" onClick={handlePrev}>
             <ChevronLeft className="w-4 h-4 mr-1" />
-            Anterior
+            {t('tech.prev')}
           </Button>
           <Button variant="ghost" size="sm" onClick={handleNext}>
-            Siguiente
+            {t('tech.next')}
             <ChevronRight className="w-4 h-4 ml-1" />
           </Button>
         </div>
