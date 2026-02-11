@@ -6,6 +6,13 @@ import es from './locales/es.json'
 import en from './locales/en.json'
 import it from './locales/it.json'
 
+// Suppress i18next promotional log
+const _log = console.log
+console.log = (...args: unknown[]) => {
+  if (typeof args[0] === 'string' && args[0].includes('locize')) return
+  _log(...args)
+}
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -25,5 +32,8 @@ i18n
       lookupLocalStorage: 'i18nextLng',
     },
   })
+
+// Restore console.log
+console.log = _log
 
 export default i18n
