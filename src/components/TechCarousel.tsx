@@ -70,7 +70,7 @@ const TechCarousel = () => {
   const isMobile = breakpoint === 'mobile'
 
   return (
-    <section id="tech" className="min-h-screen py-16 sm:py-20 lg:py-28 2xl:py-36 px-4 relative">
+    <section id="tech" className="sm:min-h-screen py-12 sm:py-20 lg:py-28 2xl:py-36 px-4 relative">
       <div className="max-w-6xl mx-auto flex flex-col items-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
