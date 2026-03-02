@@ -24,8 +24,7 @@ export const projects: (Project & { i18nKey: string; demoUrl?: string })[] = [
     accentColor: '#10b981',
     githubUrl: 'https://github.com/alerivero02/regismac',
     year: '2025 - Present',
-    // TODO: actualiza esta URL cuando despliegues la demo en Vercel/Netlify
-    demoUrl: 'https://regismac-demo.vercel.app',
+    demoUrl: 'https://regismac.vercel.app',
   },
   {
     id: 'latinfly',
