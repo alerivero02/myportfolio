@@ -41,6 +41,22 @@ npm run build
 npm run preview
 ```
 
+## 📂 Proyectos destacados
+
+### RegisMAC – Sistema de Gestión de Producción
+
+En la sección de proyectos se incluye **RegisMAC**, un sistema de gestión de producción industrial con:
+
+- Panel de control de máquinas y estados de producción.
+- Gestión de materiales, órdenes y tests de calidad.
+- Integración original con backend Node.js/Express, PostgreSQL y ESP32.
+
+Para el portfolio se referencia una **demo frontend** de RegisMAC:
+
+- El proyecto `regismac` contiene un modo demo (`VITE_DEMO_MODE=true`) que simula datos en el frontend.
+- El portfolio enlaza esa demo mediante el botón **“Demo”** del proyecto RegisMAC en la sección de proyectos.
+
+
 ## 📝 Configuración
 
 ### Agregar tu foto de perfil

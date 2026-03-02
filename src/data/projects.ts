@@ -2,7 +2,7 @@ import { Project } from '../types'
 
 // Text fields use i18n keys under data.projects.<id>.*
 // The actual translated text is resolved in components using useTranslation()
-export const projects: (Project & { i18nKey: string })[] = [
+export const projects: (Project & { i18nKey: string; demoUrl?: string })[] = [
   {
     id: 'regismac',
     i18nKey: 'regismac',
@@ -24,6 +24,8 @@ export const projects: (Project & { i18nKey: string })[] = [
     accentColor: '#10b981',
     githubUrl: 'https://github.com/alerivero02/regismac',
     year: '2025 - Present',
+    // TODO: actualiza esta URL cuando despliegues la demo en Vercel/Netlify
+    demoUrl: 'https://regismac-demo.vercel.app',
   },
   {
     id: 'latinfly',
